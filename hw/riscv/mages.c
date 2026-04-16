@@ -41,13 +41,13 @@ static void mages_init(MachineState *machine)
                             machine->cpu_type, &error_abort);
     object_property_set_int(OBJECT(harts), "num-harts", 1,
                             &error_abort);
-    // object_property_set_uint(OBJECT(harts), "resetvec", BIOS_ADDR,
-    //                         &error_abort);
+    object_property_set_uint(OBJECT(harts), "resetvec", BIOS_ADDR,
+                            &error_abort);
 
     sysbus_realize(SYS_BUS_DEVICE(harts), &error_abort);
 
     memory_region_init_ram(bios, NULL, "bios", BIOS_SIZE, &error_fatal);
-    memory_region_set_readonly(bios, true);
+//    memory_region_set_readonly(bios, true);
 
     memory_region_add_subregion(system_memory, BIOS_ADDR, bios);
 
