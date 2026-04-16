@@ -13,7 +13,7 @@
 
 #define UARTL0_ADDR 0x5500a000UL
 
-#define BIOS_ADDR 0x20000200UL
+#define BIOS_ADDR 0x20000000UL
 #define BIOS_SIZE (32 * 1024)
 
 typedef struct {
