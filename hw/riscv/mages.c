@@ -13,6 +13,9 @@
 
 #define UARTL0_ADDR 0x5500a000UL
 
+#define RCC_ADDR 0x55012008UL
+#define RCC_SIZE (32)
+
 #define BIOS_ADDR 0x20000000UL
 #define BIOS_SIZE (32 * 1024)
 
@@ -32,6 +35,7 @@ static void mages_init(MachineState *machine)
     MagesState *s = g_new0(MagesState, 1);
     MemoryRegion *system_memory = get_system_memory();
     MemoryRegion *bios = g_new(MemoryRegion, 1);
+    MemoryRegion *rcc = g_new(MemoryRegion, 1);
 
     harts = &s->harts;
 
@@ -46,9 +50,12 @@ static void mages_init(MachineState *machine)
 
     sysbus_realize(SYS_BUS_DEVICE(harts), &error_abort);
 
+    memory_region_init_ram(rcc, NULL, "rcc", RCC_SIZE, &error_fatal);
+
     memory_region_init_ram(bios, NULL, "bios", BIOS_SIZE, &error_fatal);
 //    memory_region_set_readonly(bios, true);
 
+    memory_region_add_subregion(system_memory, RCC_ADDR, rcc);
     memory_region_add_subregion(system_memory, BIOS_ADDR, bios);
 
     filename = qemu_find_file(QEMU_FILE_TYPE_BIOS, machine->firmware);
