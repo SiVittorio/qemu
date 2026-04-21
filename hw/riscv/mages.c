@@ -17,6 +17,7 @@
 #define RCC_SIZE (32)
 
 #define BIOS_ADDR 0x20000000UL
+#define BIOS_START_ADDR (BIOS_ADDR + 0x200)
 #define BIOS_SIZE (32 * 1024)
 
 typedef struct {
@@ -45,7 +46,7 @@ static void mages_init(MachineState *machine)
                             machine->cpu_type, &error_abort);
     object_property_set_int(OBJECT(harts), "num-harts", 1,
                             &error_abort);
-    object_property_set_uint(OBJECT(harts), "resetvec", BIOS_ADDR,
+    object_property_set_uint(OBJECT(harts), "resetvec", BIOS_START_ADDR,
                             &error_abort);
 
     sysbus_realize(SYS_BUS_DEVICE(harts), &error_abort);
